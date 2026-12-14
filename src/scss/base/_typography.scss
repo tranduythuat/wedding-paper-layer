@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+h1, h2, h3 {
+  font-family: $font-heading;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+p { margin: 0 0 1em; }
+.script {
+  font-family: $font-heading;
+  font-style: italic;
+  color: $color-accent;
+}

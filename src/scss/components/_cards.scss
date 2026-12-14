@@ -1,0 +1,160 @@
+@use '../abstracts' as *;
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: $color-bg-alt;
+}
+
+.deck {
+  position: relative;
+  --w: min(100vw - 96px, (100dvh - 112px) * 9 / 16, 460px);
+  width: var(--w);
+  aspect-ratio: 9 / 16;
+  font-size: calc(var(--w) * 0.043); // chữ co theo giấy
+  perspective: 1800px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.sheet {
+  --p: 0;
+  --depth: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  padding: 28px 24px;
+  text-align: center;
+  // lớp càng sâu càng sẫm để tách mép
+  // ảnh nền giấy; multiply với màu nền để lớp càng sâu càng sẫm
+  background: url('../images/paper.jpeg') center / cover;
+  background-color: color-mix(in srgb, #fff, $color-accent calc(var(--depth) * 9%));
+  background-blend-mode: multiply;
+  border: 1.5px solid $color-accent;
+  box-shadow: 3px 4px 10px rgba($color-text, 0.22);
+  touch-action: pan-y;
+  transform-origin: top left;
+  // skew: mép trên trùng nhau, chỉ lộ mép phải thon dần về phía trên
+  will-change: transform, opacity;
+  transform: rotate3d(1, -1, 0, calc(var(--p) * 100deg)) skewX(calc(var(--depth) * 1deg)) scaleY(calc(1 - var(--depth) * 0.018));
+  opacity: calc(1 - var(--p));
+
+  &.is-flipped {
+    visibility: hidden;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 7dvh, 3.4rem);
+  }
+
+  &__hint {
+    margin: 24px 0 0;
+    font-size: 0.8rem;
+    color: $color-accent;
+  }
+
+  &--photo {
+    padding: 14px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .rsvp {
+    width: 100%;
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    input,
+    textarea {
+      user-select: text;
+    }
+  }
+}
+
+// Nút lật về nằm dưới xấp giấy
+.deck-back {
+  position: fixed;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 7px 20px;
+  font-size: 0.85rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transform: skewX(calc(var(--depth) * 1deg)) scaleY(calc(1 - var(--depth) * 0.018));
+  }
+}
+
+// Lớp hoa lá rơi, phủ toàn màn hình nhưng không cản thao tác
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+}
+
+.sheet {
+  padding: 1.6em 1.4em;
+
+  h1 {
+    font-size: 2.5em;
+  }
+
+  h2 {
+    font-size: 1.6em;
+  }
+
+  &__hint {
+    font-size: 0.8em;
+  }
+
+  &--photo {
+    padding: 0.8em;
+  }
+
+  .rsvp {
+
+    label,
+    legend,
+    .rsvp__status {
+      font-size: 0.9em;
+    }
+
+    // dưới 16px thì iPhone tự phóng to khi bấm vào ô nhập
+    input,
+    textarea {
+      font-size: max(16px, 1em);
+    }
+  }
+}

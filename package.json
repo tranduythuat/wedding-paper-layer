@@ -1,0 +1,10 @@
+{
+  "name": "thiep-cuoi-xap-giay",
+  "private": true,
+  "scripts": {
+    "css": "sass src/scss/main.scss assets/css/main.css",
+    "watch": "sass --watch src/scss/main.scss assets/css/main.css",
+    "start": "serve ."
+  },
+  "devDependencies": { "sass": "1.77.8", "serve": "14.2.3" }
+}

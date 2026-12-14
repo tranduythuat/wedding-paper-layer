@@ -1,0 +1,256 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Montserrat, sans-serif;
+  color: #3a2e2a;
+  background: #fbf7f2;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.script {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #d1cecf;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #d1cecf;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn:focus-visible {
+  outline: 2px solid #d1cecf;
+  outline-offset: 3px;
+}
+.btn:hover {
+  opacity: 0.9;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rsvp {
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: left;
+}
+.rsvp .field {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.rsvp label, .rsvp legend {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.rsvp input[type=text], .rsvp input[type=number], .rsvp textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(58, 46, 42, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+.rsvp input[type=text]:focus-visible, .rsvp input[type=number]:focus-visible, .rsvp textarea:focus-visible {
+  outline: 2px solid #d1cecf;
+  outline-offset: 3px;
+}
+.rsvp .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rsvp .hp {
+  position: absolute;
+  left: -9999px;
+}
+.rsvp .btn {
+  width: 100%;
+}
+.rsvp__status {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.rsvp__status[data-state=error] {
+  color: #b3261e;
+}
+.rsvp__status[data-state=success] {
+  color: #2e6b4f;
+}
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #f1e5d8;
+}
+
+.deck {
+  position: relative;
+  --w: min(100vw - 96px, (100dvh - 112px) * 9 / 16, 460px);
+  width: var(--w);
+  aspect-ratio: 9/16;
+  font-size: calc(var(--w) * 0.043);
+  perspective: 1800px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.sheet {
+  --p: 0;
+  --depth: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  padding: 28px 24px;
+  text-align: center;
+  background: url("../images/paper.jpeg") center/cover;
+  background-color: color-mix(in srgb, #fff, #d1cecf calc(var(--depth) * 9%));
+  background-blend-mode: multiply;
+  border: 1.5px solid #d1cecf;
+  box-shadow: 3px 4px 10px rgba(58, 46, 42, 0.22);
+  touch-action: pan-y;
+  transform-origin: top left;
+  will-change: transform, opacity;
+  transform: rotate3d(1, -1, 0, calc(var(--p) * 100deg)) skewX(calc(var(--depth) * 1deg)) scaleY(calc(1 - var(--depth) * 0.018));
+  opacity: calc(1 - var(--p));
+}
+.sheet.is-flipped {
+  visibility: hidden;
+}
+.sheet h1 {
+  font-size: clamp(2rem, 7dvh, 3.4rem);
+}
+.sheet__hint {
+  margin: 24px 0 0;
+  font-size: 0.8rem;
+  color: #d1cecf;
+}
+.sheet--photo {
+  padding: 14px;
+}
+.sheet--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sheet .rsvp {
+  width: 100%;
+}
+.sheet .rsvp .field {
+  margin-bottom: 10px;
+}
+.sheet .rsvp input,
+.sheet .rsvp textarea {
+  user-select: text;
+}
+
+.deck-back {
+  position: fixed;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 7px 20px;
+  font-size: 0.85rem;
+}
+.deck-back[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transform: skewX(calc(var(--depth) * 1deg)) scaleY(calc(1 - var(--depth) * 0.018));
+  }
+}
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petals span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+.petals svg {
+  display: block;
+  width: 100%;
+}
+
+.sheet {
+  padding: 1.6em 1.4em;
+}
+.sheet h1 {
+  font-size: 2.5em;
+}
+.sheet h2 {
+  font-size: 1.6em;
+}
+.sheet__hint {
+  font-size: 0.8em;
+}
+.sheet--photo {
+  padding: 0.8em;
+}
+.sheet .rsvp label,
+.sheet .rsvp legend,
+.sheet .rsvp .rsvp__status {
+  font-size: 0.9em;
+}
+.sheet .rsvp input,
+.sheet .rsvp textarea {
+  font-size: max(16px, 1em);
+}
+
+/*# sourceMappingURL=main.css.map */

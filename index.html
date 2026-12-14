@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thiệp mời cưới</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+  <main class="deck" data-module="cards" aria-label="Thiệp mời, vuốt hoặc dùng phím mũi tên để lật">
+    <section class="sheet">
+      <p class="script">Trân trọng kính mời</p>
+      <h1>Ngọc Anh<br>&amp;<br>Minh Khôi</h1>
+      <p>10:00, Chủ nhật 20/12/2026</p>
+      <p>Đà Nẵng</p>
+      <p class="sheet__hint">Vuốt sang trái để xem tiếp</p>
+    </section>
+
+    <section class="sheet sheet--photo">
+      <img src="assets/images/gallery/placeholder-1.svg" alt="Ảnh cưới" draggable="false">
+    </section>
+
+    <section class="sheet">
+      <h2>Lễ thành hôn</h2>
+      <p>10:00, Chủ nhật<br>ngày 20 tháng 12 năm 2026</p>
+      <p>Nhà hàng Ví Dụ<br>123 Đường Mẫu, Đà Nẵng</p>
+    </section>
+
+    <section class="sheet">
+      <h2>Xác nhận tham dự</h2>
+      <form class="rsvp" data-module="rsvp" novalidate>
+        <div class="field">
+          <label for="rsvp-name">Họ và tên</label>
+          <input id="rsvp-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <fieldset class="field">
+          <legend>Bạn có tham dự không?</legend>
+          <label class="choice"><input type="radio" name="attendance" value="yes"> Tôi sẽ tham dự</label>
+          <label class="choice"><input type="radio" name="attendance" value="no"> Rất tiếc, tôi không thể</label>
+        </fieldset>
+        <div class="field">
+          <label for="rsvp-guests">Số người tham dự</label>
+          <input id="rsvp-guests" name="guests" type="number" min="1" max="10" value="1">
+        </div>
+        <div class="field">
+          <label for="rsvp-message">Lời chúc</label>
+          <textarea id="rsvp-message" name="message" rows="2"></textarea>
+        </div>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="rsvp__status" data-el="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <div class="petals" data-module="petals" aria-hidden="true"></div>
+
+  <script src="https://unpkg.com/animejs@4.5.0/dist/bundles/anime.umd.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>
