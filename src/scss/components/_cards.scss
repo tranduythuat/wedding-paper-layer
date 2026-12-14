@@ -158,3 +158,8 @@ body {
     }
   }
 }
+
+html,
+body {
+  overscroll-behavior-x: none;
+}

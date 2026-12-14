@@ -69,11 +69,35 @@ export default function cards(root) {
     });
   }
 
-  function go(step) {
-    index = Math.min(sheets.length - 1, Math.max(0, index + step));
+  // function go(step) {
+  //   index = Math.min(sheets.length - 1, Math.max(0, index + step));
+  //   render();
+  //   enter(sheets[index]);
+  // }
+
+  function show(i) {
+    index = Math.min(sheets.length - 1, Math.max(0, i));
     render();
     enter(sheets[index]);
   }
+
+  function go(step) {
+    if (step > 0 && index < sheets.length - 1) {
+      history.pushState({ sheet: index + 1 }, '');
+      show(index + 1);
+    } else if (step < 0 && index > 0) {
+      history.back(); // popstate sẽ lật về
+    } else {
+      show(index);
+    }
+  }
+
+  window.addEventListener('popstate', (e) => show(e.state?.sheet || 0));
+
+  // đang kéo trang thì không cho webview xử lý thao tác đó
+  root.addEventListener('touchmove', (e) => {
+    if (drag?.el) e.preventDefault();
+  }, { passive: false });
 
   root.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
